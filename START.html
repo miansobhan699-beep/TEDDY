@@ -1,0 +1,16 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>For You ❤️</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(circle at 50% 35%,#fff,#ffe9f1 55%,#ffd8e5);font-family:Georgia,serif;color:#9d3d62}
+.bg{position:fixed;inset:0;pointer-events:none}.h{position:absolute;bottom:-40px;opacity:0;animation:up linear infinite}@keyframes up{0%{transform:translateY(0);opacity:0}12%{opacity:.7}100%{transform:translateY(-115vh) rotate(25deg);opacity:0}}
+.card{width:min(650px,92vw);text-align:center;background:rgba(255,255,255,.84);backdrop-filter:blur(10px);border:2px solid #f1aac1;border-radius:36px;padding:44px 28px 38px;box-shadow:0 25px 80px rgba(175,67,110,.2);animation:in .9s ease}
+@keyframes in{from{opacity:0;transform:translateY(25px) scale(.94)}to{opacity:1;transform:none}}
+.big{font-size:60px;display:block;animation:pulse 1.7s ease-in-out infinite}@keyframes pulse{50%{transform:scale(1.13)}}
+h1{font-size:clamp(30px,7vw,52px);color:#d44578;margin:8px 0 12px}p{font-size:18px;line-height:1.7;margin:10px auto;max-width:530px}.small{font-size:14px;color:#bc6683;margin:20px auto 25px}
+button{border:0;background:linear-gradient(135deg,#ef6794,#d83f74);color:white;padding:15px 30px;border-radius:30px;font-size:17px;font-weight:bold;cursor:pointer;box-shadow:0 9px 24px rgba(215,63,116,.25)}
+button:hover{transform:translateY(-2px) scale(1.02)}
+</style></head><body><div class="bg" id="bg"></div><div class="card"><span class="big">💗</span><h1>Antel Hayat…</h1>
+<p>I made a little journey just for you.</p><p>Follow the hearts, take your time, and let me show you something I've been wanting to say. 💕</p>
+<div class="small">Memories • reasons • a letter • and one special question ✨</div>
+<button onclick="location.href='pages/page1.html'">Begin Our Little Story ❤️</button></div>
+<script>for(let i=0;i<24;i++){let x=document.createElement('span');x.className='h';x.textContent=['♡','♥','💗','💕','💖'][i%5];x.style.left=Math.random()*100+'%';x.style.fontSize=(13+Math.random()*23)+'px';x.style.animationDuration=(5+Math.random()*5)+'s';x.style.animationDelay=(-Math.random()*8)+'s';document.getElementById('bg').appendChild(x)}</script>
+</body></html>

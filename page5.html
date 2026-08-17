@@ -1,0 +1,182 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Antel Hayat — Page 5</title><style>
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden}
+body{
+  display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,#fff7fa,#ffeef4);
+  font-family:Arial,Helvetica,sans-serif;
+}
+.stage{
+  position:relative;
+  max-width:96vw;max-height:96vh;
+  animation:stageFloat 4.8s ease-in-out infinite;
+  transform-origin:center center;
+}
+.art{
+  display:block;
+  max-width:96vw;max-height:96vh;
+  width:auto;height:auto;
+  user-select:none;-webkit-user-drag:none;
+  border-radius:12px;
+  box-shadow:0 10px 35px rgba(195,80,125,.14);
+}
+@keyframes stageFloat{
+  0%,100%{transform:translateY(0) scale(1)}
+  50%{transform:translateY(-2px) scale(1.004)}
+}
+
+/* Cute animation stays OUTSIDE the artwork, so nothing is painted over the image. */
+#hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:30}
+.heart{
+  position:absolute;
+  bottom:-55px;
+  opacity:0;
+  will-change:transform,opacity;
+  animation:rise linear infinite;
+  text-shadow:0 2px 8px rgba(224,72,126,.15);
+}
+@keyframes rise{
+  0%{transform:translate3d(0,0,0) rotate(-8deg) scale(.55);opacity:0}
+  12%{opacity:.78}
+  45%{transform:translate3d(16px,-42vh,0) rotate(8deg) scale(.9);opacity:.65}
+  72%{transform:translate3d(-12px,-70vh,0) rotate(-4deg) scale(1.05);opacity:.45}
+  100%{transform:translate3d(12px,-112vh,0) rotate(14deg) scale(1.25);opacity:0}
+}
+.spark{
+  position:fixed;
+  width:4px;height:4px;
+  border-radius:50%;
+  background:#fff;
+  box-shadow:0 0 10px 3px rgba(255,185,210,.85);
+  pointer-events:none;
+  z-index:31;
+  animation:twinkle 2.8s ease-in-out infinite;
+}
+@keyframes twinkle{
+  0%,100%{opacity:0;transform:scale(.4)}
+  45%{opacity:.9;transform:scale(1)}
+  65%{opacity:.35;transform:scale(.7)}
+}
+
+/* A soft glow around the card, not over the picture. */
+.stage:after{
+  content:"";
+  position:absolute;
+  inset:-5px;
+  border-radius:16px;
+  pointer-events:none;
+  z-index:-1;
+  box-shadow:0 0 24px rgba(246,125,164,.12);
+  animation:softGlow 2.8s ease-in-out infinite;
+}
+@keyframes softGlow{
+  0%,100%{opacity:.45}
+  50%{opacity:1}
+}
+
+.hit{
+  position:absolute;z-index:40;display:block;
+  border-radius:30px;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.hit:hover{background:rgba(255,255,255,.08)}
+.hit:active{transform:scale(.97);background:rgba(255,255,255,.13)}
+
+#toast{
+  position:fixed;left:50%;bottom:22px;
+  transform:translateX(-50%);
+  z-index:100;
+  background:rgba(255,255,255,.97);
+  border:2px solid #f09ab8;
+  border-radius:25px;
+  padding:12px 20px;
+  color:#d63e72;
+  font-weight:700;
+  box-shadow:0 8px 25px rgba(130,40,75,.18);
+  display:none;
+}
+#modal{
+  position:fixed;inset:0;
+  background:rgba(85,30,55,.35);
+  backdrop-filter:blur(4px);
+  display:none;align-items:center;justify-content:center;
+  z-index:200;padding:18px;
+}
+.letter,.reasons{
+  width:min(540px,92vw);
+  max-height:88vh;overflow:auto;
+  background:#fffaf4;
+  border:3px solid #ef9ab5;
+  border-radius:24px;
+  padding:30px 28px;
+  box-shadow:0 18px 60px rgba(90,30,60,.28);
+  color:#5b3843;
+  position:relative;
+  animation:openCute .45s cubic-bezier(.2,.8,.2,1);
+}
+@keyframes openCute{
+  0%{transform:scale(.72) translateY(18px);opacity:0}
+  70%{transform:scale(1.03) translateY(-3px);opacity:1}
+  100%{transform:scale(1) translateY(0)}
+}
+.letter h2,.reasons h2{text-align:center;color:#d84478;margin:0 0 16px}
+.letter p{font-family:Georgia,serif;font-size:18px;line-height:1.7}
+.close{
+  display:block;margin:20px auto 0;
+  border:0;background:#ed5e8e;color:white;
+  border-radius:25px;padding:12px 28px;
+  font-weight:700;cursor:pointer;
+}
+.reasonText{font-size:22px;font-weight:700;color:#d74478;line-height:1.35;margin:20px 0;text-align:center}
+@media(max-width:600px){
+  .art{max-width:99vw;max-height:99vh}
+}
+
+.art{animation:cuteBreath 4.8s ease-in-out infinite;transform-origin:center}
+@keyframes cuteBreath{0%,100%{transform:scale(1) translateY(0)}50%{transform:scale(1.006) translateY(-1px)}}
+.stage:before{content:"";position:absolute;inset:-10px;border-radius:22px;pointer-events:none;z-index:-1;box-shadow:0 0 30px rgba(244,130,168,.14);animation:cardGlow 3.2s ease-in-out infinite}
+@keyframes cardGlow{0%,100%{opacity:.4}50%{opacity:1}}
+.nextPage{position:absolute;z-index:45;left:50%;bottom:2.5%;transform:translateX(-50%);min-width:150px;border:0;padding:11px 22px;border-radius:28px;background:linear-gradient(135deg,#ef6794,#d83f74);color:#fff;font:bold 14px Arial;box-shadow:0 8px 22px rgba(215,63,116,.25);cursor:pointer;animation:nextPulse 2s ease-in-out infinite;text-decoration:none;text-align:center}
+.nextPage:hover{transform:translateX(-50%) scale(1.04)}
+@keyframes nextPulse{0%,100%{box-shadow:0 8px 22px rgba(215,63,116,.2)}50%{box-shadow:0 10px 30px rgba(215,63,116,.4)}}
+.replyBox{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(75,25,50,.38);backdrop-filter:blur(5px);z-index:300;padding:20px}
+.replyCard{width:min(560px,92vw);background:#fffafc;border:3px solid #ef9ab5;border-radius:28px;padding:28px;text-align:center;box-shadow:0 20px 70px rgba(80,25,55,.3);animation:replyIn .45s ease}
+@keyframes replyIn{from{opacity:0;transform:scale(.72)}70%{transform:scale(1.03)}to{opacity:1;transform:scale(1)}}
+.replyCard h2{color:#d84478}.replyCard textarea{width:100%;min-height:130px;resize:vertical;border:2px solid #f0b0c5;border-radius:18px;padding:14px;font:16px Georgia}
+.replyCard button{margin:12px 5px 0;border:0;border-radius:24px;padding:11px 22px;background:#df4c7d;color:white;font-weight:bold;cursor:pointer}
+.replyCard .closeReply{background:#ead1da;color:#87485f}
+
+</style></head>
+<body><div class="stage"><img class="art" src="page5.jpg" alt="Antel Hayat page 5"><a class="hit" href="page6.html" onclick="" aria-label="page6.html" style="left:13.011%;top:79.186%;width:85.502%;height:19.231%"></a></div><div id="hearts"></div><div id="toast"></div><div id="modal"></div>
+<script>
+const flo=document.getElementById('hearts');
+for(let i=0;i<14;i++){
+  const s=document.createElement('span');
+  s.className='heart';
+  s.textContent=['♡','♥','💗','💕','💖'][i%5];
+  s.style.left=(Math.random()*100)+'%';
+  s.style.fontSize=(11+Math.random()*15)+'px';
+  s.style.animationDuration=(5.2+Math.random()*3.2)+'s';
+  s.style.animationDelay=(-Math.random()*8)+'s';
+  flo.appendChild(s);
+}
+for(let i=0;i<10;i++){
+  const s=document.createElement('i');
+  s.className='spark';
+  s.style.left=(3+Math.random()*94)+'%';
+  s.style.top=(3+Math.random()*94)+'%';
+  s.style.animationDelay=(-Math.random()*2.8)+'s';
+  flo.appendChild(s);
+}
+function toast(t){const x=document.getElementById('toast');x.textContent=t;x.style.display='block';clearTimeout(window.tt);window.tt=setTimeout(()=>x.style.display='none',2300)}
+function answerYes(){toast('YES! ❤️ Forever & Always!');burst();}
+function answerNo(){toast('NO is not an option 😭💕');document.body.animate([{transform:'translateX(0)'},{transform:'translateX(-7px)'},{transform:'translateX(7px)'},{transform:'translateX(0)'}],{duration:400});}
+function answerForever(){toast('Forever & Always ❤️');burst();}
+function burst(){for(let i=0;i<30;i++){let s=document.createElement('span');s.className='heart';s.textContent=['❤️','💕','💖'][i%3];s.style.left=(20+Math.random()*60)+'%';s.style.fontSize=(15+Math.random()*22)+'px';s.style.animationDuration='2s';s.style.animationDelay=(Math.random()*.3)+'s';flo.appendChild(s);setTimeout(()=>s.remove(),2400)}}
+function openLetter(){document.getElementById('modal').style.display='flex'}
+function closeLetter(){location.href='page8.html'}
+function closeModal(){document.getElementById('modal').style.display='none'}
+let reasonIndex=0;
+const reasons=["Your smile can brighten my darkest days 🥹💕","You always make me laugh 😂❤️","You listen when I need you most 🥺","You make ordinary moments special ✨","You understand me like no one else 💗","Your kindness makes my heart happy 🌸","I can be completely myself with you ❤️","You make every memory unforgettable 📸","You are my favorite person, always 💕","Because you are simply YOU. Forever. ❤️"];
+function nextReason(){if(!document.getElementById('modal'))return;document.getElementById('modal').style.display='flex';document.getElementById('reasonText').textContent=reasons[reasonIndex];reasonIndex++;if(reasonIndex>=reasons.length)reasonIndex=0;}
+</script></body></html>
